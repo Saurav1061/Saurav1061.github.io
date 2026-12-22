@@ -207,7 +207,7 @@ function loop(el, fn) {
     f.prepend(d); const v = f.video = $('video', d), b = $('button', d), name = $('figcaption', f).textContent;
     v.setAttribute('aria-label', name); f.held = still;
     const paint = () => { b.classList.toggle('paused', f.held); b.setAttribute('aria-label', f.held ? 'Play video' : 'Pause video'); }; paint();
-    b.onclick = () => { f.held = !f.held; if (f.held) v.pause(); else { if (!v.src) v.src = `assets/video/${f.dataset.v}.mp4`; v.play(); } paint(); };
+    b.onclick = () => { f.held = !f.held; if (f.held) v.pause(); else { if (!v.src) v.src = `assets/video/${f.dataset.v}.mp4`; v.play().catch(() => { }); } paint(); };
     v.onclick = () => zoom(`<video src="assets/video/${f.dataset.v}.mp4" controls autoplay loop muted playsinline></video>`);
     seen.observe(f);
   });
