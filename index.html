@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saurav Parihar</title>
+<meta name="description" content="Robotics and CAD portfolio of Saurav Parihar, final-year mechanical engineer at IIT Jodhpur. Mobile robots, robot arms, teleoperation and mechanical design.">
+<meta name="theme-color" content="#4556ff">
+<meta property="og:title" content="Saurav Parihar, robotics and CAD">
+<meta property="og:description" content="Mobile robots, robot arms, teleoperation and mechanical design, with video from real hardware.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saurav1061.github.io/">
+<meta property="og:image" content="https://saurav1061.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="top">
+  <a class="me" href="#top">Saurav<span class="long"> Parihar</span></a>
+  <nav aria-label="Sections">
+    <a href="#mobile"><span class="long">Mobile robots</span><span class="short">Mobile</span></a>
+    <a href="#arms">Arms</a>
+    <a href="#cad">CAD</a>
+    <a class="long" href="#experience">Experience</a>
+    <a class="resume" href="https://drive.google.com/file/d/1lwW-MzLTfcAM-bCpfv0yiwJnUkgdU11U/view?usp=drive_link" target="_blank" rel="noopener">Resume</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <canvas id="arena" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1>Saurav Parihar</h1>
+    <p class="lead">Final-year mechanical engineer at IIT Jodhpur. I program mobile robots and robot arms, and I design the parts they are built from.</p>
+    <div class="sorter" role="group" aria-label="Sort the projects">
+      <button type="button" data-sort="field" aria-pressed="true">Sort by field</button>
+      <button type="button" data-sort="where" aria-pressed="false">Sort by where it ran</button>
+      <button type="button" data-sort="mix" aria-pressed="false">Scatter</button>
+    </div>
+    <p class="hint">Each small robot is one of my projects. Each drives to its own spot in its group. <span class="fine">Click a robot to open its project, drag a group's dot to move the group, or click the floor to drop an obstacle.</span><span class="coarse">Tap a robot to see its project, drag a group's dot to move the group, or tap the floor to drop an obstacle.</span></p>
+  </div>
+  <a class="chip" id="chip" href="#tb3" hidden></a>
+  <nav class="sr" aria-label="All projects" id="all"></nav>
+</section>
+
+<div id="work">
+
+<!-- ───────────── Mobile robots ───────────── -->
+<section class="field white" id="mobile">
+  <div class="wrap">
+    <h2><svg class="bot" viewBox="0 0 40 40" aria-hidden="true"><use href="#bot"/></svg>Mobile robots and navigation</h2>
+
+    <article class="project" id="tb3">
+      <div class="intro">
+        <h3>Mapping and navigating our robotics lab</h3>
+        <div>
+          <p>I drove a TurtleBot3 around the lab to build a lidar map with Cartographer, then used Nav2 to send it to goals on that map, through narrow gaps and around obstacles placed in its path.</p>
+          <p class="tags">TurtleBot3, SLAM, Cartographer, Nav2.</p>
+          <p class="links"><a href="https://www.youtube.com/watch?v=3VSXV_peGJ4">Mapping run</a> <a href="https://www.youtube.com/watch?v=Rp_HhI6hsB8">Narrow gaps</a> <a href="https://www.youtube.com/watch?v=cR4Li0wnc6w">Obstacle avoidance</a></p>
+        </div>
+      </div>
+      <div class="clips even">
+        <figure class="clip" data-v="slam" data-r="960/800"><figcaption><b>The lab map building up</b> from lidar scans. 10× speed.</figcaption></figure>
+        <figure class="clip" data-v="nav" data-r="740/670"><figcaption><b>Nav2 threading a narrow gap.</b> The coloured square is the local costmap moving with the robot. 2× speed.</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="project side" id="explorer">
+      <figure class="clip" data-v="explorer" data-r="1280/540"><figcaption>Occupancy map on the left, simulator on the right. 4× speed.</figcaption></figure>
+      <div>
+        <h3>An explorer robot without ROS</h3>
+        <p>Everything between the sensors and the wheels is my own Python, using only the standard library: particle-filter localisation, an occupancy grid, frontier exploration, A* planning and pure pursuit. Gazebo supplies physics, lidar and wheel encoders, and the true pose is never used.</p>
+        <p class="tags">Python, C++ plugin, Gazebo.</p>
+      </div>
+    </article>
+
+    <article class="project side flip" id="vision">
+      <figure class="clip" data-v="ackermann" data-r="1280/560"><figcaption>I drag the red box around while the robot steers after it. The right side is its camera.</figcaption></figure>
+      <div>
+        <h3>Following a target with car-like steering</h3>
+        <p>An OpenCV node picks out the red box by colour and corner count and ignores the sphere, cylinder and capsule. The controller turns the pixel error into a steering angle. The robot can't spin on the spot, so it always keeps rolling forward.</p>
+        <p class="tags">ROS 2, OpenCV, Gazebo.</p>
+        <p class="links"><a href="https://github.com/Saurav1061/greenswip_assign">Code</a></p>
+      </div>
+    </article>
+
+    <article class="project side" id="warehouse">
+      <figure class="clip" data-v="warehouse" data-r="1280/584"><figcaption>Driving the aisles, with the left and right cameras shown alongside. 16× speed.</figcaption></figure>
+      <div>
+        <h3>A warehouse robot that records its own dataset</h3>
+        <p>Built for a hackathon. A TurtleBot3 with a lidar and two side cameras patrols a simulated warehouse. A script replays the same route 60 times and logs odometry and IMU data from every run.</p>
+        <p class="tags">ROS 2, Gazebo, sensor logging.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ───────────── Arms ───────────── -->
+<section class="field yellow" id="arms">
+  <div class="wrap">
+    <h2><svg class="bot" viewBox="0 0 40 40" aria-hidden="true"><use href="#bot"/></svg>Arms and teleoperation</h2>
+    <article class="project" id="exo">
+      <div class="exo">
+        <figure class="worn"><img src="assets/img/exo-worn.jpg" width="531" height="470" alt="The white 3D-printed exoskeleton worn on a person's arm, from shoulder to hand" data-zoom></figure>
+        <div>
+          <h3>A wearable exoskeleton that drives two robot arms</h3>
+          <p>You wear it, move your arms, and a pair of simulated UR5 robots copy you. Sensors at each joint read the arm's angles, and ROS passes them to the robots in Gazebo through MoveIt.</p>
+          <p>I designed the links in CAD and 3D-printed them, and worked on the mapping from human joints to robot joints. Built with Abhiroop Bhavsar under Dr. Bhivraj Suthar at the Next-Gen BIRD Lab, January to April 2025.</p>
+          <p class="tags">SolidWorks, 3D printing, ROS 2, Gazebo, MoveIt.</p>
+          <p class="links"><a href="https://github.com/Saurav1061/Dual-arm-Exoskeleton">Files on GitHub</a> <a href="assets/img/exo-poster.jpg" data-zoom-link>Poster</a> <a href="#models">Turn the parts in 3D</a></p>
+        </div>
+      </div>
+      <div class="clips exo-row">
+        <figure class="clip" data-v="exo-joint" data-r="848/478"><figcaption><b>First joint working.</b> The arm on screen follows the printed link.</figcaption></figure>
+        <figure class="clip tall" data-v="exo-proto" data-r="478/850"><figcaption><b>Full arm</b> on the bench.</figcaption></figure>
+        <figure class="still"><img loading="lazy" src="assets/img/exo-human.jpg" width="860" height="646" alt="CAD model of the exoskeleton on both arms of a mannequin" data-zoom><figcaption><b>CAD fit check</b> on a full-size mannequin.</figcaption></figure>
+        <figure class="still"><img loading="lazy" src="assets/img/exo-gui.jpg" width="1200" height="631" alt="Control window showing two UR5 arms with joint angles and plots" data-zoom><figcaption><b>Control window</b> for both UR5 arms.</figcaption></figure>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="field white">
+  <div class="wrap">
+    <article class="project" id="draw">
+      <div class="intro">
+        <h3>A robot arm that draws to half a millimetre</h3>
+        <div>
+          <p>An OpenMANIPULATOR-X holds a pen and follows any strokes you give it. A Jacobian controller closes the loop on the joint encoders 100 times a second. The kinematics and the controller are my own code, with no ROS and no NumPy.</p>
+          <p>Before touching paper it checks every point for reach and joint limits, then rehearses the whole drawing in the air. The drawing here was one run: 0.51 mm RMS error, 1.53 mm at worst, measured from the encoders.</p>
+          <p class="tags">Jacobian control, Dynamixel SDK, Python.</p>
+        </div>
+      </div>
+      <figure class="pen" id="pen">
+        <canvas role="img" aria-label="Replay of the pen path: a square, a circle and the digits 6 and 1, commanded path against measured path"></canvas>
+        <figcaption>
+          <span class="key"><i class="cmd"></i>Commanded</span><span class="key"><i class="act"></i>Measured</span>
+          <label for="mag">Magnify the error <input type="range" id="mag" min="1" max="6" value="1"><output id="magv">1×, true scale</output></label>
+        </figcaption>
+      </figure>
+      <div class="clips draw-row">
+        <figure class="clip" data-v="draw" data-r="1024/576"><figcaption><b>The run on paper.</b> 3× speed.</figcaption></figure>
+        <figure class="still"><img loading="lazy" src="assets/img/drawing-photo.jpg" width="900" height="1200" alt="The finished sheet with a square, a circle and the number 61" data-zoom><figcaption><b>The sheet.</b> 61 ends my roll number.</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="project side teleop" id="teleop">
+      <figure class="yt"><button type="button" data-yt="QPNbjTPYqA4" aria-label="Play the teleoperation video from YouTube"><img loading="lazy" src="assets/img/teleop.jpg" width="720" height="1280" alt="A hand moving one small robot arm while a second arm beside it copies the pose"><span class="playbtn" aria-hidden="true"></span></button></figure>
+      <div>
+        <h3>Move one arm, the other follows</h3>
+        <p>Hold the leader arm and guide it by hand. The follower, a second OpenMANIPULATOR-X, copies the pose as you move. A small ROS 2 node reads the leader's four joint angles and streams them to the follower as short trajectories.</p>
+        <p>The exoskeleton drove robots in simulation. Here both ends are real hardware.</p>
+        <p class="tags">ROS 2, ros2_control, Dynamixel. Video from Ayaan Choudhury's channel.</p>
+        <p class="links"><a href="https://youtube.com/shorts/QPNbjTPYqA4">Watch on YouTube</a></p>
+      </div>
+    </article>
+
+    <article class="project side flip" id="jacobian">
+      <figure class="clip" data-v="jacobian" data-r="1280/720"><figcaption>The real arm, top left, next to its RViz replays.</figcaption></figure>
+      <div>
+        <h3>Arm kinematics written from scratch</h3>
+        <p>Forward kinematics, inverse kinematics and an inverse-Jacobian controller for the OpenMANIPULATOR-X, first proven in Gazebo and then run on the arm. Moving between three poses, it stopped under 1 mm from the goal in simulation and 0.6 to 3.3 mm on hardware.</p>
+        <p class="tags">ROS 2, RViz, Gazebo, Python.</p>
+        <p class="links"><a href="https://www.youtube.com/watch?v=0HIylf1azZU">Real arm and RViz</a> <a href="https://www.youtube.com/watch?v=b0j-yiigeig">FK and IK on hardware</a> <a href="https://www.youtube.com/watch?v=YPBK8flJOd8">MoveIt planning</a></p>
+      </div>
+    </article>
+
+    <div class="pair">
+      <article class="project card" id="peg">
+        <figure class="clip" data-v="peg" data-r="1280/644"><figcaption>MuJoCo view and the arm's wrist camera.</figcaption></figure>
+        <h3>Peg-in-hole assembly with a cobot</h3>
+        <p>The wrist camera finds the hole and its depth, and the arm lines up above it. It then lowers the peg gently while watching the force sensor. Too much force makes it back off and try the next spot in a ring around the first. This clip shows detection and alignment; we were still tuning the insertion and camera calibration.</p>
+        <p class="tags">MuJoCo, OpenCV, compliant control. Team project under Dr. Riby Abraham Boby, 2026.</p>
+      </article>
+      <article class="project card" id="planner">
+        <figure class="clip" data-v="planner" data-r="720/642"><figcaption>A UR5 moving between two poses.</figcaption></figure>
+        <h3>A motion planner that starts from a URDF</h3>
+        <p>It parses the robot file, solves forward and inverse kinematics, plans a smooth joint path, checks it for self-collision and animates the result. There is no robotics library underneath.</p>
+        <p class="tags">Python, damped least squares, cubic trajectories.</p>
+        <p class="links"><a href="https://github.com/Saurav1061/robotics_manipulators-arm_planner-">Code</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ───────────── CAD ───────────── -->
+<section class="field coral" id="cad">
+  <div class="wrap">
+    <h2><svg class="bot" viewBox="0 0 40 40" aria-hidden="true"><use href="#bot"/></svg>CAD and mechanical design</h2>
+    <div class="stage" id="models">
+      <canvas id="gl" tabindex="0" role="img" aria-label="3D model viewer. Drag or use the arrow keys to rotate."></canvas>
+      <p class="stage-hint" id="glhint">Drag to rotate</p>
+      <div class="stage-side">
+        <div class="model-list" role="group" aria-label="Choose a model" id="mlist"></div>
+        <p id="minfo"></p>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure id="cad-arm" class="g-a"><img loading="lazy" src="assets/img/robotic-arm.jpg" width="759" height="670" alt="CAD model of a small desktop robot arm with a gripper" data-zoom><figcaption><b>Desktop robot arm</b>, sized around MG996R and 9 g hobby servos.</figcaption></figure>
+      <figure id="cad-car" class="g-b"><img loading="lazy" src="assets/img/sensor-car.jpg" width="790" height="510" alt="CAD model of a four-wheeled sensor car with chunky tyres" data-zoom><figcaption><b>Sensor car</b> with a shell over the motors and electronics.</figcaption></figure>
+      <figure id="cad-steer" class="g-c"><img loading="lazy" src="assets/img/steering.jpg" width="920" height="710" alt="Ackermann steering assembly with steering wheel, tie rods and two front wheels" data-zoom><figcaption><b>Ackermann steering</b>: knuckles, kingpins, tie rods and ball joints, down to the steering wheel.</figcaption></figure>
+      <figure id="cad-cover" class="g-d"><img loading="lazy" src="assets/img/limb-cover.jpg" width="476" height="587" alt="Smooth organic cover fitted around a robot limb actuator" data-zoom><figcaption><b>Robot limb cover</b>, a smooth shell around the joint actuators.</figcaption></figure>
+      <figure class="g-e"><img loading="lazy" src="assets/img/robotic-arm-2.jpg" width="660" height="677" alt="The same robot arm folded back in another pose" data-zoom><figcaption>The desktop arm in a folded pose.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Experience ───────────── -->
+<section class="field white" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="jobs">
+      <li><div><b>Lukk Automation, Singapore</b><span>Robotics intern, remote</span><span>June to July 2026</span></div><p>Built the ROS 2 simulation of a cleaning robot for a nursing home, including riding the lift between floors of a seven-storey building. Worked with the engineers on site to deploy and troubleshoot it.</p></li>
+      <li><div><b>MIKO</b><span>Mechatronics intern</span><span>May to June 2026</span></div><p>Designed internal mechanisms for an AI-powered chessboard with the R&amp;D team, then took prototypes through production and testing.</p></li>
+      <li><div><b>Printzet Labs</b><span>Mechanical CAD intern</span><span>October to December 2025</span></div><p>Modelled custom shoe soles and aligners for 3D printing, and ran the work from design file to finished print.</p></li>
+      <li><div><b>IIT Jodhpur</b><span>B.Tech, Mechanical Engineering</span><span>2023 to present</span></div><p>CGPA 7.73. Coursework in robotics, experimental robotics, control systems, kinematics and dynamics of machines, and design of machine elements. Former member of the Robotics Society.</p></li>
+    </ol>
+    <div class="skills">
+      <p><b>Robotics</b>ROS 2, Gazebo, MuJoCo, RViz, Nav2, MoveIt, OpenCV</p>
+      <p><b>Design</b>SolidWorks, Fusion, Ansys, Blender, Ultimaker Cura, 3D printing</p>
+      <p><b>Code</b>Python, C++, MATLAB, NumPy, Git, Docker, Arduino</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="field blue" id="contact">
+  <div class="wrap">
+    <h2>Working on robots? Write to me.</h2>
+    <a class="mail" href="mailto:pariharsaurav58@gmail.com">pariharsaurav58@gmail.com</a>
+    <p class="out">
+      <a href="https://drive.google.com/file/d/1lwW-MzLTfcAM-bCpfv0yiwJnUkgdU11U/view?usp=drive_link" target="_blank" rel="noopener">Resume</a>
+      <a href="https://github.com/Saurav1061">GitHub</a>
+      <a href="https://www.linkedin.com/in/saurav-parihar-12871628a/">LinkedIn</a>
+      <a href="https://www.youtube.com/@SauravParihar-n9d">YouTube</a>
+    </p>
+  </div>
+</footer>
+
+<dialog id="zoom"><form method="dialog"><button aria-label="Close">Close</button></form><div></div></dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bot" viewBox="0 0 40 40"><g fill="var(--g,#fff)" stroke="#12131c" stroke-width="2.2"><circle cx="35" cy="20" r="4"/><circle cx="27.5" cy="33" r="4"/><circle cx="12.5" cy="33" r="4"/><circle cx="5" cy="20" r="4"/><circle cx="12.5" cy="7" r="4"/><circle cx="27.5" cy="7" r="4"/></g><circle cx="20" cy="20" r="6" fill="#12131c"/></symbol></svg>
+<script src="assets/main.js" defer></script>
+</body>
+</html>
